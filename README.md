@@ -1,3 +1,6 @@
+<!-- Top Wavy Glowing Animated Header -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:0EA5E9,100:6366F1&height=170&section=header&text=Greenfield%20Institute%20of%20Technology&fontColor=F8FAFC&fontSize=34&fontAlignY=38&desc=Campus%20Helpdesk%20Assistant%20%E2%80%A2%20Multi-Agent%20RAG%20%2B%20A2A%20%2B%20LangGraph&descSize=15&descAlignY=58&animation=twinkling" alt="Top Wavy Header" />
+
 <div align="center">
 
 <!-- Animated Typing Hero Banner -->
@@ -295,3 +298,6 @@ Hostel, mess, bus/transport, and scholarships are deliberately absent to test `N
 <div align="center">
   <sub>Built for <strong>Greenfield Institute of Technology (GIT)</strong> • Multi-Agent RAG + A2A + LangGraph + n8n</sub>
 </div>
+
+<!-- Bottom Wavy Glowing Animated Footer -->
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:6366F1,50:0EA5E9,100:0F172A&height=120&section=footer&animation=twinkling" alt="Bottom Wavy Footer" />
