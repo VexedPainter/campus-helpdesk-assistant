@@ -1,0 +1,20 @@
+crewai
+# Required by crewai>=1.15 native Gemini provider (gemini/* models)
+google-genai
+langgraph
+langgraph-checkpoint-sqlite
+a2a-sdk
+fastapi
+uvicorn[standard]
+httpx
+pydantic
+pydantic-settings
+python-dotenv
+pyyaml
+chromadb
+sentence-transformers
+rank-bm25
+pymupdf
+reportlab
+pytest
+pytest-asyncio

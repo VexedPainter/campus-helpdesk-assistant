@@ -1,0 +1,11 @@
+{
+  "request": {
+    "decision": "approve",
+    "reviewer_name": "Dr. Priya Nair",
+    "note": "Supersession verified (31 Oct 2025)."
+  },
+  "response": {
+    "ticket_id": "CH-2026-0008",
+    "status": "EMAIL_VERIFIED"
+  }
+}

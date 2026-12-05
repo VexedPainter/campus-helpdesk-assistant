@@ -1,0 +1,192 @@
+{
+  "ticket_id": "CH-2026-0007",
+  "student_name": "Demo Student C",
+  "student_email": "gamingamer0990@gmail.com",
+  "question": "What is the hostel mess fee?",
+  "channel": "n8n",
+  "status": "EMAIL_VERIFIED",
+  "created_at": "2026-12-05T15:48:58.665197+00:00",
+  "updated_at": "2026-12-05T15:49:10.770399+00:00",
+  "enquiry_analysis": {
+    "category": "other",
+    "retrieval_queries": [
+      "hostel mess fee policy"
+    ],
+    "is_exceptional": false,
+    "exceptional_reason": null,
+    "out_of_scope": true,
+    "injection_detected": false
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "chunk_id": "FIN-2025-09_p1_1",
+      "doc_id": "FIN-2025-09",
+      "title": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26)",
+      "doc_type": "circular",
+      "issue_date": "2025-09-01",
+      "page": 1,
+      "section": "1, 2, 3",
+      "text": "1. Applicability and Payment Schedule 1 This circular applies to the odd-semester tuition fee for all continuing and newly admitted students for Academic Year 2025-26.\n2 The last date for payment of the odd-semester tuition fee without late fee is 15 Oct 2025.\n3 Payments made after the due date will attract a late fee of Rs 100 per day, capped at Rs 3,000.",
+      "score": 0.6361,
+      "rrf_score": 0.032787,
+      "citation_label": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26), \u00a71, 2, 3, p.1"
+    },
+    {
+      "evidence_id": "E2",
+      "chunk_id": "FIN-2025-09_p2_1",
+      "doc_id": "FIN-2025-09",
+      "title": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26)",
+      "doc_type": "circular",
+      "issue_date": "2025-09-01",
+      "page": 2,
+      "section": "4, 5, 6",
+      "text": "2. Payment Modes and Instalment Facility 4 Fee payment is accepted only via the GIT online payment portal (UPI, net banking, debit/credit card) or by Demand Draft drawn in favour of 'Greenfield Institute of Technology'. No cash payments are accepted at the Finance Counter.\n5 Students whose total semester tuition fee is above Rs 50,000 may pay in two equal instalments: the first instalment by the regular due date and the second instalment by 30 Nov 2025.\n6 Students must download and retain the portal payment receipt for hall ticket clearance at the end of the semester.",
+      "score": 0.5844,
+      "rrf_score": 0.032002,
+      "citation_label": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26), \u00a74, 5, 6, p.2"
+    },
+    {
+      "evidence_id": "E3",
+      "chunk_id": "FIN-2025-11_p1_1",
+      "doc_id": "FIN-2025-11",
+      "title": "Circular: Extension of Odd-Semester Tuition Fee Last Date",
+      "doc_type": "circular",
+      "issue_date": "2025-10-03",
+      "page": 1,
+      "section": "1.1, 1.2",
+      "text": "1. Modification of Fee Payment Deadline 1.1 In partial modification of FIN-2025-09, clause 2, the last date is extended to 31 Oct 2025. This circular supersedes clause 2 of FIN-2025-09. All other clauses remain unchanged.\n1.2 Late fee under clause 3 of FIN-2025-09 (Rs 100 per day, capped at Rs 3,000) will accordingly apply from 1 Nov 2025 onwards.",
+      "score": 0.5634,
+      "rrf_score": 0.031514,
+      "citation_label": "Circular: Extension of Odd-Semester Tuition Fee Last Date, \u00a71.1, 1.2, p.1"
+    },
+    {
+      "evidence_id": "E4",
+      "chunk_id": "LIB-2025_p2_2",
+      "doc_id": "LIB-2025",
+      "title": "Central Library Rules and Borrowing Policy (2025)",
+      "doc_type": "rules",
+      "issue_date": "2025-07-01",
+      "page": 2,
+      "section": "2.3",
+      "text": "2.3 If a borrowed book is lost or damaged beyond repair, the borrower must either replace it with a new copy of the same or latest edition, or pay 2x the book cost plus a Rs 100 processing fee.",
+      "score": 0.5741,
+      "rrf_score": 0.031498,
+      "citation_label": "Central Library Rules and Borrowing Policy (2025), \u00a72.3, p.2"
+    },
+    {
+      "evidence_id": "E5",
+      "chunk_id": "AR-2024_p1_3",
+      "doc_id": "AR-2024",
+      "title": "Academic Regulations Handbook (2024 Edition)",
+      "doc_type": "handbook",
+      "issue_date": "2024-07-01",
+      "page": 1,
+      "section": "1.4, 1.5",
+      "text": "1.4 Students must register for courses within the first 5 instruction days of each semester through the GIT Academic Portal. Late registration up to the 10th instruction day incurs an administrative fee of Rs 500.\n1.5 The Medium of Instruction and Examination for all courses, project reports, and dissertations at GIT is English.",
+      "score": 0.5565,
+      "rrf_score": 0.03009,
+      "citation_label": "Academic Regulations Handbook (2024 Edition), \u00a71.4, 1.5, p.1"
+    },
+    {
+      "evidence_id": "E6",
+      "chunk_id": "AR-2024_p2_2",
+      "doc_id": "AR-2024",
+      "title": "Academic Regulations Handbook (2024 Edition)",
+      "doc_type": "handbook",
+      "issue_date": "2024-07-01",
+      "page": 2,
+      "section": "2.3, 2.4",
+      "text": "2.3 Condonation: students with 65%-74.99% attendance may be considered once per semester on documented medical, sports or university-representation grounds. Students must apply to the HoD within 5 working days after the last instruction day, paying a condonation fee of Rs 1,000 per course. Condonation is approved by the Principal.\n2.4 Students with attendance below 65% in a course are detained and must repeat the course in a subsequent semester when it is offered.",
+      "score": 0.5602,
+      "rrf_score": 0.030077,
+      "citation_label": "Academic Regulations Handbook (2024 Edition), \u00a72.3, 2.4, p.2"
+    }
+  ],
+  "conflicts": [],
+  "draft": "Thank you for contacting the Greenfield Institute of Technology Helpdesk. Your enquiry falls outside the covered academic policy areas (attendance, examinations, tuition fees, and library rules), so it has been forwarded to a staff member who will review and respond directly.",
+  "final_answer": null,
+  "review_issues": [],
+  "escalation_reasons": [
+    "OUT_OF_SCOPE",
+    "NO_EVIDENCE"
+  ],
+  "confidence": null,
+  "citations": [],
+  "trace": [
+    {
+      "ts": "2026-12-05T15:48:58.665197+00:00",
+      "node": "api",
+      "summary": "Enquiry received via channel 'n8n'."
+    },
+    {
+      "ts": "2026-12-05T15:48:58.695385+00:00",
+      "node": "triage",
+      "summary": "Running Enquiry Agent classification."
+    },
+    {
+      "ts": "2026-12-05T15:49:02.726279+00:00",
+      "node": "triage",
+      "summary": "category=other, out_of_scope=True, is_exceptional=False, injection=False"
+    },
+    {
+      "ts": "2026-12-05T15:49:02.732415+00:00",
+      "node": "retrieve",
+      "summary": "Searching policies with 1 queries."
+    },
+    {
+      "ts": "2026-12-05T15:49:02.774077+00:00",
+      "node": "retrieve",
+      "summary": "Retrieved 6 chunks (max_score=0.6361, threshold=0.65)."
+    },
+    {
+      "ts": "2026-12-05T15:49:02.794819+00:00",
+      "node": "escalate_no_evidence",
+      "summary": "Escalated with reasons=['OUT_OF_SCOPE', 'NO_EVIDENCE']; awaiting approval."
+    },
+    {
+      "ts": "2026-12-05T15:49:02.938540+00:00",
+      "node": "human_approval",
+      "summary": "decision=reject, reviewer=Dr. Priya Nair, status=REJECTED"
+    },
+    {
+      "ts": "2026-12-05T15:49:03.078315+00:00",
+      "node": "n8n_webhook",
+      "summary": "Delivered decision webhook on attempt 1."
+    },
+    {
+      "ts": "2026-12-05T15:49:07.662637+00:00",
+      "node": "email_status",
+      "summary": "Email status updated to EMAILED (message_id=<b14f5f72-6bc7-d1eb-5f3f-2e54bb6cf78a@gmail.com>)."
+    },
+    {
+      "ts": "2026-12-05T15:49:10.777401+00:00",
+      "node": "verify_email",
+      "summary": "IMAP verified email receipt (message_id=<b14f5f72-6bc7-d1eb-5f3f-2e54bb6cf78a@gmail.com>)."
+    }
+  ],
+  "decision": "reject",
+  "decided_by": "Dr. Priya Nair",
+  "decision_note": "Out-of-scope / no policy evidence; send neutral referral.",
+  "decided_at": "2026-12-05T15:49:02.930463+00:00",
+  "email_status": {
+    "ticket_id": "CH-2026-0007",
+    "sent_at": "2026-12-05T15:49:07.545Z",
+    "verified": true,
+    "message_id": "<b14f5f72-6bc7-d1eb-5f3f-2e54bb6cf78a@gmail.com>",
+    "received_at": "2026-12-05T15:49:03+00:00",
+    "evidence": {
+      "ticket_id": "CH-2026-0007",
+      "checked_at": "2026-12-05T15:49:10.764409+00:00",
+      "imap_host": "imap.gmail.com",
+      "mailbox": "INBOX",
+      "message_id": "<b14f5f72-6bc7-d1eb-5f3f-2e54bb6cf78a@gmail.com>",
+      "from": "gamingamer0990@gmail.com",
+      "to": "gamingamer0990@gmail.com",
+      "subject": "[GIT Helpdesk CH-2026-0007] Enquiry Referred to Staff",
+      "date_header": "Sat, 05 Dec 2026 15:49:03 +0000",
+      "received_at": "2026-12-05T15:49:03+00:00",
+      "found": true
+    }
+  }
+}

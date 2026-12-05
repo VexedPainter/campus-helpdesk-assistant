@@ -1,0 +1,34 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Vector store, runtime databases, and email evidence
+data/chroma/
+data/chroma
+data/eval/
+data/email_evidence/
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs
+logs/
+!logs/.gitkeep
+
+# Archives
+*.zip
+
+# CrewAI runtime state
+.crewai/

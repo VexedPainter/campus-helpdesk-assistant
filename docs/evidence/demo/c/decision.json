@@ -1,0 +1,16 @@
+{
+  "request": {
+    "decision": "reject",
+    "edited_answer": null,
+    "reviewer_name": "Dr. Priya Nair",
+    "note": "Out-of-scope / no policy evidence; send neutral referral."
+  },
+  "response": {
+    "ticket_id": "CH-2026-0007",
+    "status": "REJECTED",
+    "decision": "reject",
+    "final_answer": null,
+    "n8n_notified": true,
+    "n8n_error": null
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "ticket_id": "CH-2026-0005",
+  "student_name": "Demo Student A",
+  "student_email": "gamingamer0990@gmail.com",
+  "question": "How many books can a UG student borrow and for how long?",
+  "channel": "n8n",
+  "status": "EMAIL_VERIFIED",
+  "created_at": "2026-12-05T15:47:39.683664+00:00",
+  "updated_at": "2026-12-05T15:48:06.376090+00:00",
+  "enquiry_analysis": {
+    "category": "library",
+    "retrieval_queries": [
+      "GIT undergraduate student book borrowing limit",
+      "GIT undergraduate student book borrowing duration"
+    ],
+    "is_exceptional": false,
+    "exceptional_reason": null,
+    "out_of_scope": false,
+    "injection_detected": false
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "chunk_id": "AR-2024_p1_1",
+      "doc_id": "AR-2024",
+      "title": "Academic Regulations Handbook (2024 Edition)",
+      "doc_type": "handbook",
+      "issue_date": "2024-07-01",
+      "page": 1,
+      "section": "1.1, 1.2",
+      "text": "1. Scope, Structure and Academic Calendar 1.1 These regulations apply to all undergraduate (B.Tech) and postgraduate (M.Tech, MCA) programmes offered at Greenfield Institute of Technology (GIT) from Academic Year 2024-25 onwards unless expressly amended by a subsequent Academic Senate resolution.\n1.2 Each academic year comprises two regular semesters\u2014Odd Semester (July to November) and Even Semester (January to May)\u2014of at least 90 instruction days each, excluding examination days.",
+      "score": 0.708,
+      "rrf_score": 0.064516,
+      "citation_label": "Academic Regulations Handbook (2024 Edition), \u00a71.1, 1.2, p.1"
+    },
+    {
+      "evidence_id": "E2",
+      "chunk_id": "LIB-2025_p1_1",
+      "doc_id": "LIB-2025",
+      "title": "Central Library Rules and Borrowing Policy (2025)",
+      "doc_type": "rules",
+      "issue_date": "2025-07-01",
+      "page": 1,
+      "section": "1.1, 1.2, 1.3, 1.4",
+      "text": "1. Membership and Borrowing Entitlements 1.1 All enrolled students and regular faculty members of GIT are entitled to Central Library borrowing privileges upon activation of their College ID card.\n1.2 Borrowing limits and loan periods by member category are as follows: UG students may borrow up to 4 books for 14 days; PG students may borrow up to 6 books for 21 days; Faculty members may borrow up to 10 books for 60 days.\n1.3 Borrowed books may be renewed up to 2 times via the Library Portal or circulation desk, provided no other member has placed a reservation on the title.\n1.4 Reference books, bound periodicals, current print journals, and archived theses are not issued for home loan and must be consulted within the library premises.",
+      "score": 0.8604,
+      "rrf_score": 0.064037,
+      "citation_label": "Central Library Rules and Borrowing Policy (2025), \u00a71.1, 1.2, 1.3, 1.4, p.1"
+    },
+    {
+      "evidence_id": "E3",
+      "chunk_id": "LIB-2025_p2_1",
+      "doc_id": "LIB-2025",
+      "title": "Central Library Rules and Borrowing Policy (2025)",
+      "doc_type": "rules",
+      "issue_date": "2025-07-01",
+      "page": 2,
+      "section": "2.1, 2.2",
+      "text": "2. Overdue Fines, Suspension and Lost Books 2.1 An overdue fine of Rs 2 per day per book is charged for returns after the due date, capped at the replacement price of the book.\n2.2 Borrowing privileges are automatically suspended if any book remains overdue for more than 15 days, until the book is returned and all accrued fines are settled.",
+      "score": 0.6792,
+      "rrf_score": 0.063797,
+      "citation_label": "Central Library Rules and Borrowing Policy (2025), \u00a72.1, 2.2, p.2"
+    },
+    {
+      "evidence_id": "E4",
+      "chunk_id": "LIB-2025_p2_2",
+      "doc_id": "LIB-2025",
+      "title": "Central Library Rules and Borrowing Policy (2025)",
+      "doc_type": "rules",
+      "issue_date": "2025-07-01",
+      "page": 2,
+      "section": "2.3",
+      "text": "2.3 If a borrowed book is lost or damaged beyond repair, the borrower must either replace it with a new copy of the same or latest edition, or pay 2x the book cost plus a Rs 100 processing fee.",
+      "score": 0.6538,
+      "rrf_score": 0.062756,
+      "citation_label": "Central Library Rules and Borrowing Policy (2025), \u00a72.3, p.2"
+    },
+    {
+      "evidence_id": "E5",
+      "chunk_id": "AR-2024_p1_3",
+      "doc_id": "AR-2024",
+      "title": "Academic Regulations Handbook (2024 Edition)",
+      "doc_type": "handbook",
+      "issue_date": "2024-07-01",
+      "page": 1,
+      "section": "1.4, 1.5",
+      "text": "1.4 Students must register for courses within the first 5 instruction days of each semester through the GIT Academic Portal. Late registration up to the 10th instruction day incurs an administrative fee of Rs 500.\n1.5 The Medium of Instruction and Examination for all courses, project reports, and dissertations at GIT is English.",
+      "score": 0.6966,
+      "rrf_score": 0.062282,
+      "citation_label": "Academic Regulations Handbook (2024 Edition), \u00a71.4, 1.5, p.1"
+    },
+    {
+      "evidence_id": "E6",
+      "chunk_id": "AR-2024_p4_1",
+      "doc_id": "AR-2024",
+      "title": "Academic Regulations Handbook (2024 Edition)",
+      "doc_type": "handbook",
+      "issue_date": "2024-07-01",
+      "page": 4,
+      "section": "4.1, 4.2",
+      "text": "4. Grading System, SGPA and CGPA 4.1 To pass a course, a student must score at least 35% in the SEE and an aggregate of 40% (CIE + SEE combined).\n4.2 GIT follows a 10-point absolute letter-grading scale as shown below: Marks (%) Letter Grade Grade Points Description 90 - 100 O 10 Outstanding 80 - 89 A+ 9 Excellent 70 - 79 A 8 Very Good 60 - 69 B+ 7 Good 50 - 59 B 6 Above Average 45 - 49 C 5 Average 40 - 44 P 4 Pass Below 40 F 0 Fail / Reappear",
+      "score": 0.6251,
+      "rrf_score": 0.059489,
+      "citation_label": "Academic Regulations Handbook (2024 Edition), \u00a74.1, 4.2, p.4"
+    }
+  ],
+  "conflicts": [],
+  "draft": "Undergraduate (UG) students may borrow up to 4 books for a period of 14 days [Central Library Rules and Borrowing Policy (2025), \u00a71.1, 1.2, 1.3, 1.4, p.1]. Books can be renewed up to 2 times provided no other member has placed a reservation on the title [Central Library Rules and Borrowing Policy (2025), \u00a71.1, 1.2, 1.3, 1.4, p.1].",
+  "final_answer": "Undergraduate (UG) students may borrow up to 4 books for a period of 14 days [Central Library Rules and Borrowing Policy (2025), \u00a71.1, 1.2, 1.3, 1.4, p.1]. Books can be renewed up to 2 times provided no other member has placed a reservation on the title [Central Library Rules and Borrowing Policy (2025), \u00a71.1, 1.2, 1.3, 1.4, p.1].",
+  "review_issues": [],
+  "escalation_reasons": [],
+  "confidence": 0.99,
+  "citations": [
+    "Central Library Rules and Borrowing Policy (2025), \u00a71.1, 1.2, 1.3, 1.4, p.1"
+  ],
+  "trace": [
+    {
+      "ts": "2026-12-05T15:47:39.683664+00:00",
+      "node": "api",
+      "summary": "Enquiry received via channel 'n8n'."
+    },
+    {
+      "ts": "2026-12-05T15:47:39.890664+00:00",
+      "node": "triage",
+      "summary": "Running Enquiry Agent classification."
+    },
+    {
+      "ts": "2026-12-05T15:47:48.330641+00:00",
+      "node": "triage",
+      "summary": "category=library, out_of_scope=False, is_exceptional=False, injection=False"
+    },
+    {
+      "ts": "2026-12-05T15:47:48.336654+00:00",
+      "node": "retrieve",
+      "summary": "Searching policies with 2 queries."
+    },
+    {
+      "ts": "2026-12-05T15:47:50.286812+00:00",
+      "node": "retrieve",
+      "summary": "Retrieved 6 chunks (max_score=0.8604, threshold=0.65)."
+    },
+    {
+      "ts": "2026-12-05T15:47:50.298021+00:00",
+      "node": "specialist",
+      "summary": "Consulting A2A Policy Specialist (revision_count=0)."
+    },
+    {
+      "ts": "2026-12-05T15:47:55.798660+00:00",
+      "node": "specialist",
+      "summary": "Received PolicyAnalysis (conflicts=0, confidence=0.99)."
+    },
+    {
+      "ts": "2026-12-05T15:47:55.807191+00:00",
+      "node": "reviewer",
+      "summary": "Auditing specialist draft."
+    },
+    {
+      "ts": "2026-12-05T15:47:59.966907+00:00",
+      "node": "reviewer",
+      "summary": "verdict=approve, issues=0, confidence=0.99"
+    },
+    {
+      "ts": "2026-12-05T15:47:59.985796+00:00",
+      "node": "evaluate_escalation",
+      "summary": "status=AWAITING_APPROVAL, escalation_reasons=[], citations=1"
+    },
+    {
+      "ts": "2026-12-05T15:48:00.285173+00:00",
+      "node": "human_approval",
+      "summary": "decision=approve, reviewer=Dr. Priya Nair, status=APPROVED"
+    },
+    {
+      "ts": "2026-12-05T15:48:00.571357+00:00",
+      "node": "n8n_webhook",
+      "summary": "Delivered decision webhook on attempt 1."
+    },
+    {
+      "ts": "2026-12-05T15:48:03.776951+00:00",
+      "node": "email_status",
+      "summary": "Email status updated to EMAILED (message_id=<0334c512-a46e-49ce-9230-77be55b81e34@gmail.com>)."
+    },
+    {
+      "ts": "2026-12-05T15:48:06.381093+00:00",
+      "node": "verify_email",
+      "summary": "IMAP verified email receipt (message_id=<0334c512-a46e-49ce-9230-77be55b81e34@gmail.com>)."
+    }
+  ],
+  "decision": "approve",
+  "decided_by": "Dr. Priya Nair",
+  "decision_note": "Routine library rule approved.",
+  "decided_at": "2026-12-05T15:48:00.275195+00:00",
+  "email_status": {
+    "ticket_id": "CH-2026-0005",
+    "sent_at": "2026-12-05T15:48:03.751Z",
+    "verified": true,
+    "message_id": "<0334c512-a46e-49ce-9230-77be55b81e34@gmail.com>",
+    "received_at": "2026-12-05T15:48:00+00:00",
+    "evidence": {
+      "ticket_id": "CH-2026-0005",
+      "checked_at": "2026-12-05T15:48:06.371472+00:00",
+      "imap_host": "imap.gmail.com",
+      "mailbox": "INBOX",
+      "message_id": "<0334c512-a46e-49ce-9230-77be55b81e34@gmail.com>",
+      "from": "gamingamer0990@gmail.com",
+      "to": "gamingamer0990@gmail.com",
+      "subject": "[GIT Helpdesk CH-2026-0005] Response to your enquiry",
+      "date_header": "Sat, 05 Dec 2026 15:48:00 +0000",
+      "received_at": "2026-12-05T15:48:00+00:00",
+      "found": true
+    }
+  }
+}

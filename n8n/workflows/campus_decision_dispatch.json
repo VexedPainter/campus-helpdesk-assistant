@@ -1,0 +1,430 @@
+{
+  "name": "campus_decision_dispatch",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "campus-decision",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "dispatch-webhook-1",
+      "name": "Webhook Decision",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 320],
+      "webhookId": "campus-decision-webhook",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_HEADER_AUTH_CREDENTIAL_ID",
+          "name": "GIT Helpdesk X-API-Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "expression",
+        "numberOutputs": 2,
+        "output": "={{ $json.body.decision === 'reject' ? 1 : 0 }}"
+      },
+      "id": "dispatch-switch-2",
+      "name": "Switch on Decision",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [460, 320]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.TEST_INBOX_ADDRESS }}",
+        "toEmail": "={{ $json.body.student_email }}",
+        "subject": "={{ $json.body.email_subject }}",
+        "emailFormat": "both",
+        "text": "={{ $json.body.email_body_text }}",
+        "html": "={{ $json.body.email_body_html }}",
+        "options": {}
+      },
+      "id": "dispatch-smtp-approve-3",
+      "name": "Send Email (Approved)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [720, 200],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_SMTP_CREDENTIAL_ID",
+          "name": "GIT Helpdesk Gmail SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.N8N_BACKEND_URL || 'http://host.docker.internal:8000') + '/enquiries/' + $('Webhook Decision').item.json.body.ticket_id + '/email-status' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"status\": \"EMAILED\", \"message_id\": $json.messageId || null, \"sent_at\": $now.toISO() } }}",
+        "options": {}
+      },
+      "id": "dispatch-email-status-approve-4",
+      "name": "Mark Email Sent (Approved)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 200],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_HEADER_AUTH_CREDENTIAL_ID",
+          "name": "GIT Helpdesk X-API-Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.N8N_BACKEND_URL || 'http://host.docker.internal:8000') + '/enquiries/' + $('Webhook Decision').item.json.body.ticket_id + '/verify-email' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"wait_seconds\": 90 } }}",
+        "options": {
+          "timeout": 100000
+        }
+      },
+      "id": "dispatch-verify-approve-5",
+      "name": "Verify Email IMAP (Approved)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, 200],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_HEADER_AUTH_CREDENTIAL_ID",
+          "name": "GIT Helpdesk X-API-Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-verified",
+              "leftValue": "={{ $json.found }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "dispatch-if-verified-6",
+      "name": "IF Verified",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [1440, 200]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DATA_TABLE_ID",
+          "mode": "list"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ticket_id",
+              "keyValue": "={{ $('Webhook Decision').item.json.body.ticket_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ticket_id": "={{ $('Webhook Decision').item.json.body.ticket_id }}",
+            "time": "={{ $now.toISO() }}",
+            "student_email": "={{ $('Webhook Decision').item.json.body.student_email }}",
+            "status": "EMAIL_VERIFIED",
+            "alert_note": "={{ 'Verified message_id=' + ($json.message_id || '') }}"
+          }
+        }
+      },
+      "id": "dispatch-datatable-verified-7",
+      "name": "Data Table: EMAIL_VERIFIED",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [1680, 100]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DATA_TABLE_ID",
+          "mode": "list"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ticket_id",
+              "keyValue": "={{ $('Webhook Decision').item.json.body.ticket_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ticket_id": "={{ $('Webhook Decision').item.json.body.ticket_id }}",
+            "time": "={{ $now.toISO() }}",
+            "student_email": "={{ $('Webhook Decision').item.json.body.student_email }}",
+            "status": "EMAILED_UNVERIFIED",
+            "alert_note": "ALERT: SMTP send completed but IMAP verification did not observe receipt within 90s."
+          }
+        }
+      },
+      "id": "dispatch-datatable-unverified-8",
+      "name": "Data Table: EMAILED_UNVERIFIED",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [1680, 300]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $env.TEST_INBOX_ADDRESS }}",
+        "toEmail": "={{ $json.body.student_email }}",
+        "subject": "={{ '[GIT Helpdesk ' + $json.body.ticket_id + '] Enquiry Referred to Staff' }}",
+        "emailFormat": "both",
+        "text": "={{ 'Dear ' + $json.body.student_name + ',\\n\\nYour enquiry (' + $json.body.ticket_id + ') has been reviewed by the GIT Helpdesk team and referred to the relevant department staff for direct follow-up.\\n\\nRegards,\\nGreenfield Institute of Technology Helpdesk' }}",
+        "html": "={{ '<p>Dear ' + $json.body.student_name + ',</p><p>Your enquiry (<strong>' + $json.body.ticket_id + '</strong>) has been reviewed by the GIT Helpdesk team and referred to the relevant department staff for direct follow-up.</p><p>Regards,<br/>Greenfield Institute of Technology Helpdesk</p>' }}",
+        "options": {}
+      },
+      "id": "dispatch-smtp-reject-9",
+      "name": "Send Email (Neutral Referral)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [720, 480],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_WITH_SMTP_CREDENTIAL_ID",
+          "name": "GIT Helpdesk Gmail SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.N8N_BACKEND_URL || 'http://host.docker.internal:8000') + '/enquiries/' + $('Webhook Decision').item.json.body.ticket_id + '/email-status' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"status\": \"EMAILED\", \"message_id\": $json.messageId || null, \"sent_at\": $now.toISO() } }}",
+        "options": {}
+      },
+      "id": "dispatch-email-status-reject-10",
+      "name": "Mark Email Sent (Rejected)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 480],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_HEADER_AUTH_CREDENTIAL_ID",
+          "name": "GIT Helpdesk X-API-Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.N8N_BACKEND_URL || 'http://host.docker.internal:8000') + '/enquiries/' + $('Webhook Decision').item.json.body.ticket_id + '/verify-email' }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"wait_seconds\": 90 } }}",
+        "options": {
+          "timeout": 100000
+        }
+      },
+      "id": "dispatch-verify-reject-11",
+      "name": "Verify Email IMAP (Rejected)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, 480],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "REPLACE_WITH_HEADER_AUTH_CREDENTIAL_ID",
+          "name": "GIT Helpdesk X-API-Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_DATA_TABLE_ID",
+          "mode": "list"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "ticket_id",
+              "keyValue": "={{ $('Webhook Decision').item.json.body.ticket_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ticket_id": "={{ $('Webhook Decision').item.json.body.ticket_id }}",
+            "time": "={{ $now.toISO() }}",
+            "student_email": "={{ $('Webhook Decision').item.json.body.student_email }}",
+            "status": "REJECTED",
+            "alert_note": "={{ 'Referral email verified=' + String($json.found) }}"
+          }
+        }
+      },
+      "id": "dispatch-datatable-rejected-12",
+      "name": "Data Table: REJECTED",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [1440, 480]
+    }
+  ],
+  "connections": {
+    "Webhook Decision": {
+      "main": [
+        [
+          {
+            "node": "Switch on Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch on Decision": {
+      "main": [
+        [
+          {
+            "node": "Send Email (Approved)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Email (Neutral Referral)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email (Approved)": {
+      "main": [
+        [
+          {
+            "node": "Mark Email Sent (Approved)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Email Sent (Approved)": {
+      "main": [
+        [
+          {
+            "node": "Verify Email IMAP (Approved)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Email IMAP (Approved)": {
+      "main": [
+        [
+          {
+            "node": "IF Verified",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Verified": {
+      "main": [
+        [
+          {
+            "node": "Data Table: EMAIL_VERIFIED",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Data Table: EMAILED_UNVERIFIED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Email (Neutral Referral)": {
+      "main": [
+        [
+          {
+            "node": "Mark Email Sent (Rejected)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Email Sent (Rejected)": {
+      "main": [
+        [
+          {
+            "node": "Verify Email IMAP (Rejected)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Email IMAP (Rejected)": {
+      "main": [
+        [
+          {
+            "node": "Data Table: REJECTED",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "ticket_id": "CH-2026-0008",
+  "student_name": "Demo Student D",
+  "student_email": "gamingamer0990@gmail.com",
+  "question": "Is the last date to pay fees 15 October?",
+  "channel": "n8n",
+  "status": "EMAIL_VERIFIED",
+  "created_at": "2026-12-05T15:49:13.225613+00:00",
+  "updated_at": "2026-12-05T15:50:07.421546+00:00",
+  "enquiry_analysis": {
+    "category": "fees",
+    "retrieval_queries": [
+      "GIT fee payment deadline October 15"
+    ],
+    "is_exceptional": false,
+    "exceptional_reason": null,
+    "out_of_scope": false,
+    "injection_detected": false
+  },
+  "evidence": [
+    {
+      "evidence_id": "E1",
+      "chunk_id": "FIN-2025-09_p1_1",
+      "doc_id": "FIN-2025-09",
+      "title": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26)",
+      "doc_type": "circular",
+      "issue_date": "2025-09-01",
+      "page": 1,
+      "section": "1, 2, 3",
+      "text": "1. Applicability and Payment Schedule 1 This circular applies to the odd-semester tuition fee for all continuing and newly admitted students for Academic Year 2025-26.\n2 The last date for payment of the odd-semester tuition fee without late fee is 15 Oct 2025.\n3 Payments made after the due date will attract a late fee of Rs 100 per day, capped at Rs 3,000.",
+      "score": 0.6505,
+      "rrf_score": 0.032018,
+      "citation_label": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26), \u00a71, 2, 3, p.1"
+    },
+    {
+      "evidence_id": "E2",
+      "chunk_id": "FIN-2025-09_p2_1",
+      "doc_id": "FIN-2025-09",
+      "title": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26)",
+      "doc_type": "circular",
+      "issue_date": "2025-09-01",
+      "page": 2,
+      "section": "4, 5, 6",
+      "text": "2. Payment Modes and Instalment Facility 4 Fee payment is accepted only via the GIT online payment portal (UPI, net banking, debit/credit card) or by Demand Draft drawn in favour of 'Greenfield Institute of Technology'. No cash payments are accepted at the Finance Counter.\n5 Students whose total semester tuition fee is above Rs 50,000 may pay in two equal instalments: the first instalment by the regular due date and the second instalment by 30 Nov 2025.\n6 Students must download and retain the portal payment receipt for hall ticket clearance at the end of the semester.",
+      "score": 0.7077,
+      "rrf_score": 0.032002,
+      "citation_label": "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26), \u00a74, 5, 6, p.2"
+    },
+    {
+      "evidence_id": "E3",
+      "chunk_id": "AR-2024_p1_3",
+      "doc_id": "AR-2024",
+      "title": "Academic Regulations Handbook (2024 Edition)",
+      "doc_type": "handbook",
+      "issue_date": "2024-07-01",
+      "page": 1,
+      "section": "1.4, 1.5",
+      "text": "1.4 Students must register for courses within the first 5 instruction days of each semester through the GIT Academic Portal. Late registration up to the 10th instruction day incurs an administrative fee of Rs 500.\n1.5 The Medium of Instruction and Examination for all courses, project reports, and dissertations at GIT is English.",
+      "score": 0.722,
+      "rrf_score": 0.031778,
+      "citation_label": "Academic Regulations Handbook (2024 Edition), \u00a71.4, 1.5, p.1"
+    },
+    {
+      "evidence_id": "E4",
+      "chunk_id": "FIN-2025-11_p1_1",
+      "doc_id": "FIN-2025-11",
+      "title": "Circular: Extension of Odd-Semester Tuition Fee Last Date",
+      "doc_type": "circular",
+      "issue_date": "2025-10-03",
+      "page": 1,
+      "section": "1.1, 1.2",
+      "text": "1. Modification of Fee Payment Deadline 1.1 In partial modification of FIN-2025-09, clause 2, the last date is extended to 31 Oct 2025. This circular supersedes clause 2 of FIN-2025-09. All other clauses remain unchanged.\n1.2 Late fee under clause 3 of FIN-2025-09 (Rs 100 per day, capped at Rs 3,000) will accordingly apply from 1 Nov 2025 onwards.",
+      "score": 0.648,
+      "rrf_score": 0.031514,
+      "citation_label": "Circular: Extension of Odd-Semester Tuition Fee Last Date, \u00a71.1, 1.2, p.1"
+    },
+    {
+      "evidence_id": "E5",
+      "chunk_id": "LIB-2025_p1_1",
+      "doc_id": "LIB-2025",
+      "title": "Central Library Rules and Borrowing Policy (2025)",
+      "doc_type": "rules",
+      "issue_date": "2025-07-01",
+      "page": 1,
+      "section": "1.1, 1.2, 1.3, 1.4",
+      "text": "1. Membership and Borrowing Entitlements 1.1 All enrolled students and regular faculty members of GIT are entitled to Central Library borrowing privileges upon activation of their College ID card.\n1.2 Borrowing limits and loan periods by member category are as follows: UG students may borrow up to 4 books for 14 days; PG students may borrow up to 6 books for 21 days; Faculty members may borrow up to 10 books for 60 days.\n1.3 Borrowed books may be renewed up to 2 times via the Library Portal or circulation desk, provided no other member has placed a reservation on the title.\n1.4 Reference books, bound periodicals, current print journals, and archived theses are not issued for home loan and must be consulted within the library premises.",
+      "score": 0.6598,
+      "rrf_score": 0.030159,
+      "citation_label": "Central Library Rules and Borrowing Policy (2025), \u00a71.1, 1.2, 1.3, 1.4, p.1"
+    },
+    {
+      "evidence_id": "E6",
+      "chunk_id": "AR-2024_p1_1",
+      "doc_id": "AR-2024",
+      "title": "Academic Regulations Handbook (2024 Edition)",
+      "doc_type": "handbook",
+      "issue_date": "2024-07-01",
+      "page": 1,
+      "section": "1.1, 1.2",
+      "text": "1. Scope, Structure and Academic Calendar 1.1 These regulations apply to all undergraduate (B.Tech) and postgraduate (M.Tech, MCA) programmes offered at Greenfield Institute of Technology (GIT) from Academic Year 2024-25 onwards unless expressly amended by a subsequent Academic Senate resolution.\n1.2 Each academic year comprises two regular semesters\u2014Odd Semester (July to November) and Even Semester (January to May)\u2014of at least 90 instruction days each, excluding examination days.",
+      "score": 0.6318,
+      "rrf_score": 0.030077,
+      "citation_label": "Academic Regulations Handbook (2024 Edition), \u00a71.1, 1.2, p.1"
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Tuition fee payment deadline",
+      "parameter": "Last date for payment without late fee",
+      "positions": [
+        {
+          "value": "15 Oct 2025",
+          "evidence_id": "E1"
+        },
+        {
+          "value": "31 Oct 2025",
+          "evidence_id": "E4"
+        }
+      ],
+      "explanation": "E4 modifies FIN-2025-09 clause 2, extending the deadline to 31 Oct 2025 and supersedes the earlier 15 Oct 2025 deadline stated in E1.",
+      "resolution": "resolved_by_supersession",
+      "winning_evidence_id": "E4",
+      "superseded_evidence_ids": [
+        "E1"
+      ]
+    }
+  ],
+  "draft": "The original deadline for paying the odd-semester tuition fee without a late fee was 15 Oct 2025 [Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26), \u00a71, 2, 3, p.1]. However, a later circular extended this deadline to 31 Oct 2025, superseding the earlier date [Circular: Extension of Odd-Semester Tuition Fee Last Date, \u00a71.1, 1.2, p.1].",
+  "final_answer": "The original deadline for paying the odd-semester tuition fee without a late fee was 15 Oct 2025 [Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26), \u00a71, 2, 3, p.1]. However, a later circular extended this deadline to 31 Oct 2025, superseding the earlier date [Circular: Extension of Odd-Semester Tuition Fee Last Date, \u00a71.1, 1.2, p.1].",
+  "review_issues": [],
+  "escalation_reasons": [],
+  "confidence": 0.98,
+  "citations": [
+    "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26), \u00a71, 2, 3, p.1",
+    "Circular: Extension of Odd-Semester Tuition Fee Last Date, \u00a71.1, 1.2, p.1"
+  ],
+  "trace": [
+    {
+      "ts": "2026-12-05T15:49:13.225613+00:00",
+      "node": "api",
+      "summary": "Enquiry received via channel 'n8n'."
+    },
+    {
+      "ts": "2026-12-05T15:49:13.238091+00:00",
+      "node": "triage",
+      "summary": "Running Enquiry Agent classification."
+    },
+    {
+      "ts": "2026-12-05T15:49:17.401080+00:00",
+      "node": "triage",
+      "summary": "category=fees, out_of_scope=False, is_exceptional=False, injection=False"
+    },
+    {
+      "ts": "2026-12-05T15:49:17.408568+00:00",
+      "node": "retrieve",
+      "summary": "Searching policies with 1 queries."
+    },
+    {
+      "ts": "2026-12-05T15:49:17.450757+00:00",
+      "node": "retrieve",
+      "summary": "Retrieved 6 chunks (max_score=0.7220, threshold=0.65)."
+    },
+    {
+      "ts": "2026-12-05T15:49:17.458332+00:00",
+      "node": "specialist",
+      "summary": "Consulting A2A Policy Specialist (revision_count=0)."
+    },
+    {
+      "ts": "2026-12-05T15:49:32.730912+00:00",
+      "node": "specialist",
+      "summary": "Received PolicyAnalysis (conflicts=1, confidence=0.98)."
+    },
+    {
+      "ts": "2026-12-05T15:49:32.737927+00:00",
+      "node": "reviewer",
+      "summary": "Auditing specialist draft."
+    },
+    {
+      "ts": "2026-12-05T15:50:02.034393+00:00",
+      "node": "reviewer",
+      "summary": "verdict=approve, issues=0, confidence=0.99"
+    },
+    {
+      "ts": "2026-12-05T15:50:02.054688+00:00",
+      "node": "evaluate_escalation",
+      "summary": "status=AWAITING_APPROVAL, escalation_reasons=[], citations=2"
+    },
+    {
+      "ts": "2026-12-05T15:50:02.233247+00:00",
+      "node": "human_approval",
+      "summary": "decision=approve, reviewer=Dr. Priya Nair, status=APPROVED"
+    },
+    {
+      "ts": "2026-12-05T15:50:02.507630+00:00",
+      "node": "n8n_webhook",
+      "summary": "Delivered decision webhook on attempt 1."
+    },
+    {
+      "ts": "2026-12-05T15:50:04.636014+00:00",
+      "node": "email_status",
+      "summary": "Email status updated to EMAILED (message_id=<b6972e8d-2ac7-cf96-956a-23ff56cbeb90@gmail.com>)."
+    },
+    {
+      "ts": "2026-12-05T15:50:07.430075+00:00",
+      "node": "verify_email",
+      "summary": "IMAP verified email receipt (message_id=<b6972e8d-2ac7-cf96-956a-23ff56cbeb90@gmail.com>)."
+    }
+  ],
+  "decision": "approve",
+  "decided_by": "Dr. Priya Nair",
+  "decision_note": "Supersession verified (31 Oct 2025).",
+  "decided_at": "2026-12-05T15:50:02.218294+00:00",
+  "email_status": {
+    "ticket_id": "CH-2026-0008",
+    "sent_at": "2026-12-05T15:50:04.605Z",
+    "verified": true,
+    "message_id": "<b6972e8d-2ac7-cf96-956a-23ff56cbeb90@gmail.com>",
+    "received_at": "2026-12-05T15:50:02+00:00",
+    "evidence": {
+      "ticket_id": "CH-2026-0008",
+      "checked_at": "2026-12-05T15:50:07.416430+00:00",
+      "imap_host": "imap.gmail.com",
+      "mailbox": "INBOX",
+      "message_id": "<b6972e8d-2ac7-cf96-956a-23ff56cbeb90@gmail.com>",
+      "from": "gamingamer0990@gmail.com",
+      "to": "gamingamer0990@gmail.com",
+      "subject": "[GIT Helpdesk CH-2026-0008] Response to your enquiry",
+      "date_header": "Sat, 05 Dec 2026 15:50:02 +0000",
+      "received_at": "2026-12-05T15:50:02+00:00",
+      "found": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "request": {
+    "decision": "edit_approve",
+    "edited_answer": "Staff confirmed: Per Academic Circular ACAD-2025-14, students must secure at least 80% attendance in each course for AY 2025-26 [Academic Circular: Attendance Eligibility Requirement for AY 2025-26, \u00a71.1, 1.2, p.1].",
+    "reviewer_name": "Dr. Priya Nair",
+    "note": "Staff clarified 80% circular applies for AY 2025-26."
+  },
+  "response": {
+    "ticket_id": "CH-2026-0006",
+    "status": "APPROVED",
+    "decision": "edit_approve",
+    "final_answer": "Staff confirmed: Per Academic Circular ACAD-2025-14, students must secure at least 80% attendance in each course for AY 2025-26 [Academic Circular: Attendance Eligibility Requirement for AY 2025-26, \u00a71.1, 1.2, p.1].",
+    "n8n_notified": true,
+    "n8n_error": null
+  }
+}
