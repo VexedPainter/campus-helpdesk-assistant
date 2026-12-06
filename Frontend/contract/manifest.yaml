@@ -1,0 +1,81 @@
+# Document Manifest for Greenfield Institute of Technology (GIT)
+# Code-level conflict resolution uses `supersedes` declared here (never LLM guessing).
+# Note: Hostel, mess, transport, and scholarships are deliberately absent (tests NO_EVIDENCE).
+
+documents:
+  # Baseline academic handbook: 75% attendance rule (clause 2.1), condonation, IA, SGPA, integrity.
+  - doc_id: AR-2024
+    title: Academic Regulations Handbook (2024 Edition)
+    file: academic_regulations_handbook_2024.pdf
+    doc_type: handbook
+    categories:
+      - attendance
+      - examinations
+    issue_date: "2024-07-01"
+    effective_from: "2024-07-01"
+    issuing_authority: Academic Senate, Greenfield Institute of Technology
+    supersedes: []
+
+  # Planted UNRESOLVED conflict: states 80% attendance for AY 2025-26 without superseding AR-2024 2.1.
+  - doc_id: ACAD-2025-14
+    title: "Academic Circular: Attendance Eligibility Requirement for AY 2025-26"
+    file: circular_ACAD_2025_14.pdf
+    doc_type: circular
+    categories:
+      - attendance
+    issue_date: "2025-09-10"
+    effective_from: "AY 2025-26"
+    issuing_authority: Dean (Academics), Greenfield Institute of Technology
+    supersedes: []
+
+  # Examination rules: hall tickets, calculators, revaluation, supplementary, malpractice,
+  # and clause 6.x missed exam due to illness (tests EXCEPTIONAL_CASE discretionary escalation).
+  - doc_id: EX-2025
+    title: End-Semester Examination Rules and Procedures (2025)
+    file: examination_rules_2025.pdf
+    doc_type: rules
+    categories:
+      - examinations
+    issue_date: "2025-06-15"
+    effective_from: "2025-07-01"
+    issuing_authority: Office of the Controller of Examinations, GIT
+    supersedes: []
+
+  # Odd-semester tuition fee schedule: clause 2 sets original last date 15 Oct 2025.
+  - doc_id: FIN-2025-09
+    title: "Circular: Odd-Semester Tuition Fee Payment Schedule (AY 2025-26)"
+    file: fee_circular_FIN_2025_09.pdf
+    doc_type: circular
+    categories:
+      - fees
+    issue_date: "2025-09-01"
+    effective_from: "2025-09-01"
+    issuing_authority: Finance Officer, Greenfield Institute of Technology
+    supersedes: []
+
+  # Planted RESOLVED conflict: explicitly supersedes FIN-2025-09 clause 2 (extends last date to 31 Oct 2025).
+  - doc_id: FIN-2025-11
+    title: "Circular: Extension of Odd-Semester Tuition Fee Last Date"
+    file: fee_circular_FIN_2025_11.pdf
+    doc_type: circular
+    categories:
+      - fees
+    issue_date: "2025-10-03"
+    effective_from: "2025-10-03"
+    issuing_authority: Finance Officer, Greenfield Institute of Technology
+    supersedes:
+      - doc_id: FIN-2025-09
+        clauses:
+          - "2"
+
+  # Library borrowing entitlements, overdue fines, lost book replacement, reading room hours.
+  - doc_id: LIB-2025
+    title: Central Library Rules and Borrowing Policy (2025)
+    file: library_rules_2025.pdf
+    doc_type: rules
+    categories:
+      - library
+    issue_date: "2025-07-01"
+    effective_from: "2025-07-01"
+    issuing_authority: Chief Librarian, Greenfield Institute of Technology
+    supersedes: []

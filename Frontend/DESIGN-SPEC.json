@@ -1,0 +1,31 @@
+{
+  "revision": 1,
+  "concept": "glass-dark",
+  "overrides": {
+    "color": {
+      "bg": "#07090f",
+      "fg": "#e8ecf6",
+      "card": "#121826",
+      "border": "#222b42",
+      "accent": "#7dd3fc"
+    },
+    "type": {
+      "fontDisplay": "manrope",
+      "fontBody": "manrope",
+      "fontMono": "jetbrains-mono",
+      "displayWeight": 500,
+      "displayTracking": "-0.02em",
+      "displayLeading": 1.08,
+      "ratio": 1.25
+    },
+    "shape": {
+      "radius": 16,
+      "border": 1
+    },
+    "motion": {
+      "ease": "cubic-bezier(.16,1,.3,1)",
+      "gsapEase": "expo.out",
+      "duration": 0.6
+    }
+  }
+}

@@ -20,6 +20,7 @@
 | `scripts/export_openapi.py` | **Exported 11 API paths** | Saved to `docs/openapi.json` |
 | End-to-end `curl` workflow (`CH-2026-0005`) | **PASSED on `:8001` + `:9001`** | `AWAITING_APPROVAL` → `APPROVED`, duplicate `409`, 3 n8n retries logged |
 | Live `n8n` + Gmail IMAP acceptance | **PENDING (env gap)** | Docker Desktop daemon not running; Gmail App Password not yet set |
+| Frontend (`Frontend/`) | **7/7 unit tests, `next build` (22 routes), 9/9 browser checks PASS** | See `docs/frontend_integration_and_verification_report.md` for full details |
 
 ---
 

@@ -1,0 +1,8 @@
+node_modules
+.next
+.design
+public/fonts
+.env.local
+!.env.local.example
+!.pack/
+!.pack/jks-engine.tgz

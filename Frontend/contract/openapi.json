@@ -1,0 +1,1810 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GIT Campus Helpdesk Assistant API",
+    "description": "Multi-agent RAG backend for Greenfield Institute of Technology (GIT).",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health",
+        "description": "Health check: pings the Policy Specialist A2A card and counts Chroma chunks.",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enquiries": {
+      "post": {
+        "tags": [
+          "Enquiries"
+        ],
+        "summary": "Submit Enquiry",
+        "description": "Submit a student enquiry and launch the LangGraph workflow in the background.",
+        "operationId": "submit_enquiry_enquiries_post",
+        "parameters": [
+          {
+            "name": "wait",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Wait up to 120s for AWAITING_APPROVAL or terminal status.",
+              "default": false,
+              "title": "Wait"
+            },
+            "description": "Wait up to 120s for AWAITING_APPROVAL or terminal status."
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnquiryCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnquiryCreateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Enquiries"
+        ],
+        "summary": "Get Enquiries",
+        "description": "List enquiries, optionally filtered by status.",
+        "operationId": "get_enquiries_enquiries_get",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EnquirySummary"
+                  },
+                  "title": "Response Get Enquiries Enquiries Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enquiries/{ticket_id}": {
+      "get": {
+        "tags": [
+          "Enquiries"
+        ],
+        "summary": "Get Enquiry",
+        "description": "Get full enquiry details including evidence, conflicts, citations, trace, and email status.",
+        "operationId": "get_enquiry_enquiries__ticket_id__get",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnquiryDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/approvals/pending": {
+      "get": {
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "Get Pending Approvals",
+        "description": "Return pending staff approval cards ordered newest first.",
+        "operationId": "get_pending_approvals_approvals_pending_get",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PendingApprovalCard"
+                  },
+                  "title": "Response Get Pending Approvals Approvals Pending Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enquiries/{ticket_id}/decision": {
+      "post": {
+        "tags": [
+          "Approvals"
+        ],
+        "summary": "Post Decision",
+        "description": "Record a staff approval/edit/rejection, resume the graph, and notify n8n.",
+        "operationId": "post_decision_enquiries__ticket_id__decision_post",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecisionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enquiries/{ticket_id}/email-status": {
+      "post": {
+        "tags": [
+          "Email"
+        ],
+        "summary": "Post Email Status",
+        "description": "Update email delivery status (called by n8n after sending).",
+        "operationId": "post_email_status_enquiries__ticket_id__email_status_post",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmailStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Post Email Status Enquiries  Ticket Id  Email Status Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enquiries/{ticket_id}/verify-email": {
+      "post": {
+        "tags": [
+          "Email"
+        ],
+        "summary": "Verify Email Route",
+        "description": "Poll the configured IMAP SSL inbox for delivery confirmation of ``ticket_id``.",
+        "operationId": "verify_email_route_enquiries__ticket_id__verify_email_post",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyEmailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/stats": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Stats",
+        "description": "Return aggregate counts by status, escalation reason, category, and approval time.",
+        "operationId": "stats_stats_get",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Get Documents",
+        "description": "Return the GIT document manifest.",
+        "operationId": "get_documents_documents_get",
+        "parameters": [
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Documents Documents Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/documents/{doc_id}/file": {
+      "get": {
+        "tags": [
+          "Documents"
+        ],
+        "summary": "Get Document File",
+        "description": "Serve the PDF file for ``doc_id``.",
+        "operationId": "get_document_file_documents__doc_id__file_get",
+        "parameters": [
+          {
+            "name": "doc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Doc Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/a2a/exchanges": {
+      "get": {
+        "tags": [
+          "Observability"
+        ],
+        "summary": "Get A2A Exchanges",
+        "description": "Read logs/a2a_exchange.jsonl, optionally filtered by ticket_id.",
+        "operationId": "get_a2a_exchanges_a2a_exchanges_get",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Ticket Id"
+            }
+          },
+          {
+            "name": "X-API-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Api-Key"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get A2A Exchanges A2A Exchanges Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ConflictPosition": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "evidence_id": {
+            "type": "string",
+            "title": "Evidence Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "evidence_id"
+        ],
+        "title": "ConflictPosition",
+        "description": "One side of a detected policy conflict."
+      },
+      "DecisionRequest": {
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "edit_approve",
+              "reject"
+            ],
+            "title": "Decision"
+          },
+          "edited_answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edited Answer"
+          },
+          "reviewer_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Reviewer Name"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision",
+          "reviewer_name"
+        ],
+        "title": "DecisionRequest",
+        "description": "Request body for POST /enquiries/{ticket_id}/decision.",
+        "example": {
+          "decision": "approve",
+          "note": "Confirmed 80% circular applies for AY 2025-26.",
+          "reviewer_name": "Dr. Priya Nair"
+        }
+      },
+      "DecisionResponse": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "decision": {
+            "type": "string",
+            "title": "Decision"
+          },
+          "final_answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Answer"
+          },
+          "n8n_notified": {
+            "type": "boolean",
+            "title": "N8N Notified",
+            "default": false
+          },
+          "n8n_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "N8N Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "status",
+          "decision"
+        ],
+        "title": "DecisionResponse",
+        "description": "Response returned by POST /enquiries/{ticket_id}/decision."
+      },
+      "EmailStatusRequest": {
+        "properties": {
+          "sent_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sent At"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "EMAILED"
+          }
+        },
+        "type": "object",
+        "title": "EmailStatusRequest",
+        "description": "Request body for POST /enquiries/{ticket_id}/email-status (called by n8n).",
+        "example": {
+          "message_id": "<msg-12345@git.edu>",
+          "sent_at": "2026-12-02T14:30:00Z",
+          "status": "EMAILED"
+        }
+      },
+      "EnquiryAnalysis": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "attendance",
+              "examinations",
+              "fees",
+              "library",
+              "multi",
+              "other"
+            ],
+            "title": "Category"
+          },
+          "retrieval_queries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 1,
+            "title": "Retrieval Queries",
+            "description": "1 to 3 short, self-contained search queries with expanded abbreviations."
+          },
+          "is_exceptional": {
+            "type": "boolean",
+            "title": "Is Exceptional",
+            "default": false
+          },
+          "exceptional_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exceptional Reason"
+          },
+          "out_of_scope": {
+            "type": "boolean",
+            "title": "Out Of Scope",
+            "default": false
+          },
+          "injection_detected": {
+            "type": "boolean",
+            "title": "Injection Detected",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "retrieval_queries"
+        ],
+        "title": "EnquiryAnalysis",
+        "description": "Structured output produced by the Enquiry Agent."
+      },
+      "EnquiryCreateRequest": {
+        "properties": {
+          "student_name": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Student Name"
+          },
+          "student_email": {
+            "type": "string",
+            "minLength": 3,
+            "title": "Student Email"
+          },
+          "question": {
+            "type": "string",
+            "minLength": 3,
+            "title": "Question"
+          },
+          "channel": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Channel",
+            "default": "web"
+          }
+        },
+        "type": "object",
+        "required": [
+          "student_name",
+          "student_email",
+          "question"
+        ],
+        "title": "EnquiryCreateRequest",
+        "description": "Request body for POST /enquiries.",
+        "example": {
+          "channel": "web",
+          "question": "What is the minimum attendance required to write end-semester exams?",
+          "student_email": "aarav.mehta@git.edu",
+          "student_name": "Aarav Mehta"
+        }
+      },
+      "EnquiryCreateResponse": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "escalation_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Escalation Reasons"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "status"
+        ],
+        "title": "EnquiryCreateResponse",
+        "description": "Response returned by POST /enquiries.",
+        "example": {
+          "escalation_reasons": [
+            "UNRESOLVED_CONFLICT"
+          ],
+          "status": "AWAITING_APPROVAL",
+          "summary": "Attendance minimum has an unresolved conflict (75% vs 80%) and awaits staff confirmation.",
+          "ticket_id": "CH-2026-0001"
+        }
+      },
+      "EnquiryDetail": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "student_name": {
+            "type": "string",
+            "title": "Student Name"
+          },
+          "student_email": {
+            "type": "string",
+            "title": "Student Email"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "channel": {
+            "type": "string",
+            "title": "Channel"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "enquiry_analysis": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EnquiryAnalysis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence": {
+            "items": {
+              "$ref": "#/components/schemas/Evidence"
+            },
+            "type": "array",
+            "title": "Evidence"
+          },
+          "conflicts": {
+            "items": {
+              "$ref": "#/components/schemas/PolicyConflict"
+            },
+            "type": "array",
+            "title": "Conflicts"
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft"
+          },
+          "final_answer": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Final Answer"
+          },
+          "review_issues": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewIssue"
+            },
+            "type": "array",
+            "title": "Review Issues"
+          },
+          "escalation_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Escalation Reasons"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "citations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "trace": {
+            "items": {
+              "$ref": "#/components/schemas/EventRecord"
+            },
+            "type": "array",
+            "title": "Trace"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          },
+          "decided_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided By"
+          },
+          "decision_note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision Note"
+          },
+          "decided_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decided At"
+          },
+          "email_status": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Email Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "student_name",
+          "student_email",
+          "question",
+          "channel",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "EnquiryDetail",
+        "description": "Full enquiry detail returned by GET /enquiries/{ticket_id}."
+      },
+      "EnquirySummary": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "student_name": {
+            "type": "string",
+            "title": "Student Name"
+          },
+          "student_email": {
+            "type": "string",
+            "title": "Student Email"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "channel": {
+            "type": "string",
+            "title": "Channel"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "escalation_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Escalation Reasons"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          },
+          "decision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Decision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "student_name",
+          "student_email",
+          "question",
+          "channel",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "EnquirySummary",
+        "description": "List item returned by GET /enquiries."
+      },
+      "EventRecord": {
+        "properties": {
+          "ts": {
+            "type": "string",
+            "title": "Ts"
+          },
+          "node": {
+            "type": "string",
+            "title": "Node"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ts",
+          "node",
+          "summary"
+        ],
+        "title": "EventRecord",
+        "description": "Trace event entry for an enquiry."
+      },
+      "Evidence": {
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "title": "Evidence Id",
+            "description": "Per-request identifier assigned by the retriever (e.g. 'E1', 'E2').",
+            "default": ""
+          },
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id",
+            "description": "Unique deterministic chunk identifier."
+          },
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id",
+            "description": "Document identifier from data/manifest.yaml."
+          },
+          "title": {
+            "type": "string",
+            "title": "Title",
+            "description": "Official document title."
+          },
+          "doc_type": {
+            "type": "string",
+            "title": "Doc Type",
+            "description": "Document type: handbook | circular | rules."
+          },
+          "issue_date": {
+            "type": "string",
+            "title": "Issue Date",
+            "description": "ISO issue date (YYYY-MM-DD)."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Page",
+            "description": "1-based PDF page number."
+          },
+          "section": {
+            "type": "string",
+            "title": "Section",
+            "description": "Clause or section number (e.g. '2.1')."
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "Chunk text content."
+          },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "description": "Dense cosine similarity score in [0, 1]."
+          },
+          "rrf_score": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Rrf Score",
+            "description": "Reciprocal Rank Fusion score across dense and BM25 rankings."
+          },
+          "citation_label": {
+            "type": "string",
+            "title": "Citation Label",
+            "description": "Formatted citation label, e.g. 'Academic Regulations Handbook (2024 Edition), \u00a72.1, p.2'."
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "doc_id",
+          "title",
+          "doc_type",
+          "issue_date",
+          "page",
+          "section",
+          "text",
+          "score",
+          "rrf_score",
+          "citation_label"
+        ],
+        "title": "Evidence",
+        "description": "A single retrieved policy chunk with provenance and relevance scores."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "specialist_reachable": {
+            "type": "boolean",
+            "title": "Specialist Reachable"
+          },
+          "specialist_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Specialist Name"
+          },
+          "chroma_chunks": {
+            "type": "integer",
+            "title": "Chroma Chunks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "specialist_reachable",
+          "chroma_chunks"
+        ],
+        "title": "HealthResponse",
+        "description": "Health check response returned by GET /health."
+      },
+      "PendingApprovalCard": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "student_name": {
+            "type": "string",
+            "title": "Student Name"
+          },
+          "student_email": {
+            "type": "string",
+            "title": "Student Email"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "escalation_reasons": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Escalation Reasons"
+          },
+          "draft": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft"
+          },
+          "confidence": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "updated_at": {
+            "type": "string",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "student_name",
+          "student_email",
+          "question",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "PendingApprovalCard",
+        "description": "Card item returned by GET /approvals/pending."
+      },
+      "PolicyConflict": {
+        "properties": {
+          "topic": {
+            "type": "string",
+            "title": "Topic"
+          },
+          "parameter": {
+            "type": "string",
+            "title": "Parameter"
+          },
+          "positions": {
+            "items": {
+              "$ref": "#/components/schemas/ConflictPosition"
+            },
+            "type": "array",
+            "title": "Positions"
+          },
+          "explanation": {
+            "type": "string",
+            "title": "Explanation"
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "resolved_by_supersession",
+              "unresolved"
+            ],
+            "title": "Resolution",
+            "default": "pending"
+          },
+          "winning_evidence_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Winning Evidence Id"
+          },
+          "superseded_evidence_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Superseded Evidence Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "topic",
+          "parameter",
+          "explanation"
+        ],
+        "title": "PolicyConflict",
+        "description": "A detected conflict between two or more evidence items."
+      },
+      "ReviewIssue": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "unsupported_claim",
+              "wrong_number",
+              "missing_citation",
+              "overpromise",
+              "unflagged_conflict",
+              "off_topic",
+              "tone"
+            ],
+            "title": "Type"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          },
+          "quote": {
+            "type": "string",
+            "title": "Quote",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "type",
+          "detail"
+        ],
+        "title": "ReviewIssue",
+        "description": "A single audit issue found by deterministic pre-checks or the Response Reviewer."
+      },
+      "StatsResponse": {
+        "properties": {
+          "total_enquiries": {
+            "type": "integer",
+            "title": "Total Enquiries"
+          },
+          "by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Status"
+          },
+          "by_escalation_reason": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Escalation Reason"
+          },
+          "by_category": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "By Category"
+          },
+          "average_time_to_approval_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Time To Approval Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_enquiries",
+          "by_status",
+          "by_escalation_reason",
+          "by_category"
+        ],
+        "title": "StatsResponse",
+        "description": "Aggregate statistics returned by GET /stats."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerifyEmailRequest": {
+        "properties": {
+          "wait_seconds": {
+            "type": "integer",
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Wait Seconds",
+            "default": 90
+          }
+        },
+        "type": "object",
+        "title": "VerifyEmailRequest",
+        "description": "Request body for POST /enquiries/{ticket_id}/verify-email.",
+        "example": {
+          "wait_seconds": 90
+        }
+      },
+      "VerifyEmailResponse": {
+        "properties": {
+          "ticket_id": {
+            "type": "string",
+            "title": "Ticket Id"
+          },
+          "found": {
+            "type": "boolean",
+            "title": "Found"
+          },
+          "message_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Id"
+          },
+          "from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Received At"
+          },
+          "evidence_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Evidence Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ticket_id",
+          "found"
+        ],
+        "title": "VerifyEmailResponse",
+        "description": "Response returned by POST /enquiries/{ticket_id}/verify-email."
+      }
+    }
+  }
+}
