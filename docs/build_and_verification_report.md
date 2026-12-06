@@ -223,9 +223,59 @@ Command run after all code edits:
 
 ---
 
-## 4. Open Action Items Before Full Production / Submission Run
+## 4. Phase 2 Updates (`2026-12-03` – `2026-12-06`): Live n8n/Gmail, Evaluation, Demo & GitHub Delivery
 
-1. **Free Port `8000`:** Stop the unrelated Python 3.14 process (`PID 6088`, `uvicorn app:app --host 127.0.0.1 --port 8000`) before starting `uvicorn app.api.main:app --host 0.0.0.0 --port 8000`.
-2. **LLM Provider Selection:** In `.env`, `LLM_MODEL` is currently `groq/openai/gpt-oss-20b` because Gemini models returned `404`/`503`/`429` during testing. Switch back to a Gemini model whenever quota/capacity is available.
-3. **n8n & Gmail Setup:** Start Docker Desktop, configure Gmail App Password + IMAP settings in `.env`, run `docker compose --env-file .env -f n8n/docker-compose.yml up -d`, bind credentials & `campus_helpdesk_log` Data Table in n8n UI, activate both workflows (see `docs/n8n_setup.md`), and run the live n8n + IMAP acceptance flow.
-4. **Standalone `scripts/a2a_smoke.py`:** Re-run `python -m specialist.server` + `python scripts/a2a_smoke.py` if you want a standalone smoke capture in addition to the `CH-2026-0005` A2A exchange already recorded in `logs/a2a_exchange.jsonl`.
+### Prompt 8 — Live Backend Restart Check, `TODAY_OVERRIDE` & Minimal n8n Env
+- **Changes Applied:**
+  - Updated `n8n/docker-compose.yml` to remove `env_file: ../.env` and pass only `N8N_BACKEND_URL`, `API_KEY`, `TEST_INBOX_ADDRESS`, and n8n host/webhook vars (preventing LLM keys and `IMAP_PASSWORD` from entering the container).
+  - Set `TODAY_OVERRIDE=2025-10-10` in `.env` and `.env.example` with an explanatory demo comment.
+  - Fixed `specialist/agent.py` (explicit inline `[E#]` citation example) and `app/agents/reviewer.py` (`_expand_evidence_numbers()` expanding ISO `issue_date` to human-readable dates like `3 October 2025`).
+- **Verification Output:**
+  - Confirmed port `8000` was free; verified `/health` on `:8000` + `:9001`.
+  - **Restart Check (`CH-2026-0001`):** Submitted fee deadline question → `AWAITING_APPROVAL` in 16s (`verdict=approve, issues=0`, `resolved_by_supersession` `31 Oct 2025`) → stopped `:8000` backend → restarted `:8000` → approved via `POST /enquiries/CH-2026-0001/decision` → resumed cleanly from `AsyncSqliteSaver` and finished `APPROVED`.
+
+### Prompt 9 — n8n `403 Forbidden` Fix & `CH-2026-0003` Unicode Hyphen Normalization
+- **Root Causes Found:**
+  1. `_post_n8n_decision_webhook()` in `app/api/main.py` omitted `headers={"X-API-Key": cfg.API_KEY}`, causing `403 Forbidden` from n8n's Header Auth webhook.
+  2. `CH-2026-0003` `final_answer` contained `U+2011` (`‑`, non-breaking hyphen) emitted by the LLM (`2025‑26`, `end‑semester`), which rendered without hyphens (`202526`, `endsemester`) downstream.
+- **Fixes Applied:**
+  - Added `headers={"X-API-Key": cfg.API_KEY}` to `_post_n8n_decision_webhook()` in `app/api/main.py` (keeping 3 retries with backoff, never logging the key).
+  - Created `app/text.py` (`normalize_text()`) mapping Unicode hyphens/dashes (`\u00ad`, `\u2010`–`\u2015`, `\u2212`, `\ufe58`, `\ufe63`, `\uff0d`) to ASCII `"-"` and non-breaking/thin spaces to ASCII `" "`; applied in `specialist/agent.py`, `app/graph/nodes.py`, and `app/api/main.py` (`_build_email_content`).
+  - Added `tests/test_api_webhook_and_text.py` (`test_n8n_decision_webhook_sends_x_api_key_header`, `test_normalize_text_and_email_content_ascii_hyphens`).
+- **Verification Output:** `pytest -v` → **15 passed in 55.52s** (fixed `clean_ticket_id` normalization in `_build_email_content` after initial 14/15 run caught `CH‑2026‑0003`).
+
+### Prompt 10 — Live Integration Hardening, Exported n8n Workflows & Setup Docs
+- **Changes Applied:**
+  - Updated `tests/test_emailcheck.py` to mock only `imaplib.IMAP4_SSL` and run real `email.parser.BytesParser` + `email.utils.parsedate_to_datetime` on realistic folded, non-ASCII `Subject` and timezone-offset `Date` headers. Proved `AttributeError: module 'email' has no attribute 'parser'` when `email.parser`/`email.utils` imports were temporarily removed, then restored them (`2 passed`).
+  - Added startup warning in `app/api/main.py` (`lifespan`) when `SPECIALIST_URL` contains `"localhost"` (IPv6 `::1` resolution issue on Windows) + unit test `test_startup_warns_when_specialist_url_uses_localhost`.
+  - Exported tested, published workflows from `git-helpdesk-n8n` into `n8n/exported/` (`cVD8X1VlkYVP70aa.json`, `t3EDC3OeSabyyQ8K.json`), verified `active=True` and zero secrets.
+  - Updated `docs/n8n_setup.md` with **Publish** button, Docker Desktop prerequisite, `--host 0.0.0.0`, binding all 5 Data Table nodes, `IMAP_HOST=imap.gmail.com` + App Password, `SPECIALIST_URL=http://127.0.0.1:9001`, specialist restart rule, and `n8n/exported/`.
+- **Verification Output:** Full `pytest -v` → **16 passed in 46.36s**.
+
+### Prompt 11 — 16-Case Evaluation, Live 4-Ticket Demo & Helper Scripts
+- **Evaluation (`tests/eval_cases.yaml`, `scripts/run_eval.py`):**
+  - Added `A2A_LOG_PATH` in `app/config.py` / `app/a2a/client.py` / `app/api/main.py`; isolated eval state to `data/eval/*.sqlite` and `logs/eval_a2a.jsonl`.
+  - Handled Groq `openai/gpt-oss-20b` `200,000` TPD exhaustion: added TPD non-retry guard in `app/agents/llm.py`, `--resume`, `--only`, `--max-cases`, `SKIPPED_RATE_LIMIT` status, incremental saves, and `token_usage` logging across agents. Switched `.env` to `groq/openai/gpt-oss-120b`.
+  - Diagnosed & fixed real issues:
+    - Case 2 (`"draft missing '5 working days'"`): `AR-2024 §2.3` states `5 working days` and specialist wrote `five working days`; updated `tests/eval_cases.yaml` to `"5 working days|five working days"`.
+    - `app/agents/reviewer.py`: allowed numbers from the student's `question` in `run_deterministic_prechecks()`.
+    - `app/text.py`: stripped space before `%` (`75 %` → `75%`, fixing Case 1).
+    - `app/graph/nodes.py`: added `_lacks_content_overlap()` as second `NO_EVIDENCE` signal in `retrieve_node` (fixing Case 14).
+    - Case 9: updated `"2x"` → `"2x|twice|two times"` (LLM paraphrased `"twice"`).
+  - **Result:** **16/16 PASS** (`0 FAIL`, `0 SKIPPED_RATE_LIMIT`) saved to `docs/evidence/eval_report.md` and `docs/evidence/eval_results.json`. Re-ran `tests/test_rag.py` → **8 passed in 20.62s**.
+- **Live Demo (`scripts/demo_run.py`):**
+  - Executed all 4 scenarios through live n8n (`:5678`) → backend (`:8000`) → Gmail SMTP + IMAP verification, saving artifacts under `docs/evidence/demo/{a,b,c,d}/` and `docs/evidence/demo_summary.md`:
+    - `a` (`CH-2026-0005`, library, `approve`) → `EMAIL_VERIFIED` (`<0334c512-a46e-49ce-9230-77be55b81e34@gmail.com>`)
+    - `b` (`CH-2026-0006`, attendance conflict, `edit_approve`) → `EMAIL_VERIFIED` (`<94ae6fd8-b8c5-0fe4-eb84-6cd09b6ed539@gmail.com>`)
+    - `c` (`CH-2026-0007`, hostel mess fee, `reject`) → `EMAIL_VERIFIED` neutral referral (`<b14f5f72-6bc7-d1eb-5f3f-2e54bb6cf78a@gmail.com>`)
+    - `d` (`CH-2026-0008`, fee supersession, `approve`) → `EMAIL_VERIFIED` (`<b6972e8d-2ac7-cf96-956a-23ff56cbeb90@gmail.com>`)
+- **Helper Scripts (`scripts/reset_state.py`, `scripts/seed_pending.py`):**
+  - `seed_pending.py` created `CH-2026-0009` (`AWAITING_APPROVAL`, `['UNRESOLVED_CONFLICT', 'EXCEPTIONAL_CASE']`) and `CH-2026-0010` (`AWAITING_APPROVAL`, `['OUT_OF_SCOPE']`); `CH-2026-0011` and `test_reviewer_agent_live_deliberately_wrong_draft` hit `openai/gpt-oss-120b` `200,000` TPD (`15 passed, 1 failed` in that run).
+
+### Prompt 12 — README, Workflow Diagrams, Launch Scripts, Secrets Scan, Fresh-Clone Test & GitHub Delivery
+- **CORS & OpenAPI:** Expanded `CORS_ORIGINS` defaults in `app/config.py` and `.env.example` (`3000`, `5173`, `4173`, `8080` on `localhost` and `127.0.0.1`, plus `5678`, `8000`); re-exported `docs/openapi.json` (`11` paths).
+- **Documentation & Scripts:** Created `docs/workflow_diagram.md`, `docs/evidence/README.md`, `scripts/run_all.ps1`, `scripts/run_all.bat`, and redesigned `README.md` (wavy glowing `capsule-render` header/footer without header text, typing SVG hero, badges, Mermaid diagrams, collapsible reference tables).
+- **Secrets Scan:** Sanitized real Gmail addresses from `docs/evidence/demo/` and `n8n/exported/` (`redacted-test-account@example.com` / `GIT Helpdesk Owner <owner@git.edu>`), excluded `.crewai/`, `.env`, `.venv/`, `*.sqlite*`, `logs/*.jsonl`, and `*.zip` in `.gitignore`, and confirmed zero API keys or real emails in `git grep --cached`.
+- **Fresh-Clone Acceptance Test (`d:\Projects\_fresh_clone_verify`, cleaned up):** `git clone` → `uv venv --python 3.11` → `uv pip install -r requirements.txt` (`197` packages) → `python -m app.rag.ingest --rebuild` (`24` chunks) → `pytest -v -k "not _live"` (**14 passed, 2 deselected**) → `/health` on isolated ports `9002`/`8002` returned `{'status': 'ok', 'specialist_reachable': True, 'specialist_name': 'GIT Policy Specialist', 'chroma_chunks': 24}`.
+- **GitHub & Zip Delivery:** Pushed to https://github.com/VexedPainter/campus-helpdesk-assistant (`main`) and updated `campus_helpdesk_assistant.zip`.
+
