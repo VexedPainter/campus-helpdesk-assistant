@@ -4,7 +4,7 @@
 <div align="center">
 
 <!-- Animated Typing Hero Banner -->
-<a href="https://github.com/VexedPainter/campus-helpdesk-assistant">
+<a href="https://github.com/<your-username>/campus-helpdesk-assistant">
   <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=28&duration=3200&pause=900&color=38BDF8&center=true&vCenter=true&multiline=true&repeat=true&width=820&height=95&lines=Campus+Helpdesk+Assistant+%E2%80%94+GIT;Multi-Agent+RAG+%E2%80%A2+A2A+%E2%80%A2+LangGraph+HITL+%E2%80%A2+n8n" alt="Campus Helpdesk Assistant Animated Banner" />
 </a>
 
@@ -287,10 +287,37 @@ Hostel, mess, bus/transport, and scholarships are deliberately absent to test `N
 
 ---
 
+## Frontend (Staff and Student Web UI)
+
+Next.js 15 + React 19 App Router application in `Frontend/`. It proxies all backend requests through server-side Next.js route handlers (`app/api/**`), keeping `X-API-Key` strictly on the server and never exposing it to the browser.
+
+- **Pages:** Student **Ask** page (`/ask`), ticket **Track** page (`/track` and `/track/[ticket]`), **Policy Library** (`/knowledge`), and password-protected **Staff Console** (`/staff`: approval queue, approve/edit/reject, email delivery verification, A2A exchange viewer, PDF documents, tickets table, and insights charts).
+- **Run steps (Windows PowerShell):**
+  ```powershell
+  cd Frontend
+  copy .env.local.example .env.local
+  # Fill HELPDESK_API_URL=http://127.0.0.1:8000, HELPDESK_API_KEY (same as backend API_KEY), STAFF_PASSCODE, SESSION_SECRET
+  npm install
+  npm run dev   # -> http://localhost:3000
+  ```
+  Note: the backend (`:8000`), specialist (`:9001`), and n8n (`:5678`) must already be running.
+- **Screenshots (`Frontend/docs/screens/`):**
+
+| Landing (`/`) | Student Ask (`/ask`) | Ticket Tracker (`/track`) |
+| :---: | :---: | :---: |
+| ![Landing](Frontend/docs/screens/home-1440.png) | ![Ask](Frontend/docs/screens/ask-1440.png) | ![Track](Frontend/docs/screens/track-1440.png) |
+
+| Policy Library (`/knowledge`) | Staff Queue (`/staff`) | Staff Insights (`/staff/insights`) |
+| :---: | :---: | :---: |
+| ![Knowledge](Frontend/docs/screens/knowledge-1440.png) | ![Staff Queue](Frontend/docs/screens/staff-queue-1440.png) | ![Staff Insights](Frontend/docs/screens/staff-insights-1440.png) |
+
+- **Security note:** Demo-grade single-passcode staff auth (`httpOnly` HMAC-SHA256 cookie), with a 5 req/min per-IP rate limit on public enquiries.
+
+---
+
 ## 📌 Known Limitations
 
 - **Free-tier LLM quotas**: Gemini free tier and Groq on-demand (`200,000` TPD per model) can hit rate limits during batch evaluation; `scripts/run_eval.py` supports `--resume`, `--only`, and `--max-cases` with immediate TPD stop.
-- **No frontend UI in this phase**: Staff approvals and enquiry submission run via FastAPI endpoints, `scripts/seed_pending.py`, and n8n webhooks (`CORS_ORIGINS` is pre-configured for upcoming frontend ports).
 - **Single-node SQLite**: `APP_DB_PATH` and `GRAPH_DB_PATH` use SQLite (`check_same_thread=False`), suitable for single-instance deployment and local demos rather than multi-worker horizontal scaling.
 
 ---

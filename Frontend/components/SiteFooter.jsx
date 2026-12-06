@@ -1,7 +1,7 @@
 import StatusPill from './StatusPill';
 import TransitionLink from './TransitionLink';
 
-export default function SiteFooter({ institution, personName, personEducation }) {
+export default function SiteFooter({ institution, personName }) {
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -10,7 +10,7 @@ export default function SiteFooter({ institution, personName, personEducation })
             Demo institution (fictional) — {institution}
           </span>
           <span>
-            Built by {personName} · {personEducation}
+            Built by {personName}
           </span>
         </div>
 

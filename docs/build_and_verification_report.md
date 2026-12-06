@@ -19,7 +19,7 @@
 | **Full `pytest` run (`13` tests)** | **13/13 PASSED** (`42.41s`) | Run after all code edits |
 | `scripts/export_openapi.py` | **Exported 11 API paths** | Saved to `docs/openapi.json` |
 | End-to-end `curl` workflow (`CH-2026-0005`) | **PASSED on `:8001` + `:9001`** | `AWAITING_APPROVAL` → `APPROVED`, duplicate `409`, 3 n8n retries logged |
-| Live `n8n` + Gmail IMAP acceptance | **PENDING (env gap)** | Docker Desktop daemon not running; Gmail App Password not yet set |
+| Live `n8n` + Gmail IMAP acceptance | **PASS** | Completed after this report was written. See `docs/evidence/demo_summary.md` and `docs/evidence/demo/` (4/4 scenarios `EMAIL_VERIFIED`). |
 | Frontend (`Frontend/`) | **7/7 unit tests, `next build` (22 routes), 9/9 browser checks PASS** | See `docs/frontend_integration_and_verification_report.md` for full details |
 
 ---
@@ -193,6 +193,7 @@
 - **Verification & Environment Gap:**
   - `pytest tests/test_emailcheck.py`: **2/2 PASSED** (using mocked `imaplib.IMAP4_SSL` in tests).
   - Compose YAML & workflow JSONs parsed and validated.
+  - **Status update:** Docker, n8n, and Gmail SMTP/IMAP are now configured and verified (see `docs/evidence/demo_summary.md` and `docs/evidence/demo/`).
   - **Gap:** Docker Desktop daemon is not running (`docker info` exited `1`) and Gmail SMTP/IMAP credentials in `.env` are still placeholders, so live `n8n` container execution, Gmail IMAP receipt, and Data Table row verification remain pending user environment setup per `docs/n8n_setup.md`.
 
 ---
@@ -249,7 +250,7 @@ Command run after all code edits:
 - **Changes Applied:**
   - Updated `tests/test_emailcheck.py` to mock only `imaplib.IMAP4_SSL` and run real `email.parser.BytesParser` + `email.utils.parsedate_to_datetime` on realistic folded, non-ASCII `Subject` and timezone-offset `Date` headers. Proved `AttributeError: module 'email' has no attribute 'parser'` when `email.parser`/`email.utils` imports were temporarily removed, then restored them (`2 passed`).
   - Added startup warning in `app/api/main.py` (`lifespan`) when `SPECIALIST_URL` contains `"localhost"` (IPv6 `::1` resolution issue on Windows) + unit test `test_startup_warns_when_specialist_url_uses_localhost`.
-  - Exported tested, published workflows from `git-helpdesk-n8n` into `n8n/exported/` (`cVD8X1VlkYVP70aa.json`, `t3EDC3OeSabyyQ8K.json`), verified `active=True` and zero secrets.
+  - Exported tested, published workflows from `git-helpdesk-n8n` into `n8n/exported/` (`decision_dispatch.json`, `enquiry_intake.json`), verified `active=True` and zero secrets.
   - Updated `docs/n8n_setup.md` with **Publish** button, Docker Desktop prerequisite, `--host 0.0.0.0`, binding all 5 Data Table nodes, `IMAP_HOST=imap.gmail.com` + App Password, `SPECIALIST_URL=http://127.0.0.1:9001`, specialist restart rule, and `n8n/exported/`.
 - **Verification Output:** Full `pytest -v` → **16 passed in 46.36s**.
 

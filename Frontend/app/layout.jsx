@@ -9,7 +9,6 @@ import './globals.css';
 const projectName = fact('project.name');
 const institution = fact('project.institution');
 const personName = fact('person.name');
-const personEducation = fact('person.education');
 
 export const metadata = {
   title: `${projectName} — Greenfield Institute of Technology (Demo)`,
@@ -51,7 +50,6 @@ export default function RootLayout({ children }) {
           <SiteFooter
             institution={institution}
             personName={personName}
-            personEducation={personEducation}
           />
         </Motion>
       </body>

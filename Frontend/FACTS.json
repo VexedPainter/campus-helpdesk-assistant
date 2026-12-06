@@ -20,33 +20,6 @@
         "date": "2026-12-02"
       }
     },
-    "person.city": {
-      "value": "Bengaluru",
-      "status": "verified",
-      "source": {
-        "type": "user",
-        "ref": "stated by JK in chat",
-        "date": "2026-12-02"
-      }
-    },
-    "person.education": {
-      "value": "B.E. in Artificial Intelligence and Data Science, CMR Institute of Technology, Bengaluru",
-      "status": "verified",
-      "source": {
-        "type": "user",
-        "ref": "stated by JK in chat",
-        "date": "2026-12-02"
-      }
-    },
-    "person.graduation": {
-      "value": "2028",
-      "status": "verified",
-      "source": {
-        "type": "user",
-        "ref": "stated by JK in chat (VTU 2022 CBCS scheme)",
-        "date": "2026-12-02"
-      }
-    },
     "project.name": {
       "value": "Campus Helpdesk Assistant",
       "status": "verified",
